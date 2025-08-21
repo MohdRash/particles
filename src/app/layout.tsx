@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import ThemeToggle from './components/ThemeToggle';
+import PerformanceMonitor from './components/PerformanceMonitor';
+import ParticlesComponent from './components/Particles';
+import GlowingParticles from './components/GlowingParticles';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -24,9 +21,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={inter.className}>
+        <ThemeToggle />
+        <PerformanceMonitor />
+        <ParticlesComponent />
+        <GlowingParticles />
         {children}
       </body>
     </html>
